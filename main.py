@@ -115,7 +115,9 @@ if __name__ == "__main__":
                                  "threat researcher",
                                  "threat analyst",
                                  "cyber threat",
-                                 "red team"]
+                                 "red team",
+                                 "researcher",
+                                 "detection"]
                         )
     parser.add_argument("--exclude", "-e",
                         nargs="+",
