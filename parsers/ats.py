@@ -263,7 +263,10 @@ class WorkdayParser(AtsParser):
     ats = "workday"
     PAGE_SIZE = 20
     MAX_PAGES = 10
-    PAGE_DELAY = 1  # seconds between requests, to stay under Workday's throttling
+    PAGE_DELAY = 2  # seconds between requests, to stay under Workday's throttling
+    TENANT_DELAY = 5  # extra pause when moving on to another Workday company
+    _last_request = 0.0  # shared by all instances so the pacing spans companies
+    _last_tenant = None
 
     @property
     def host(self):
@@ -288,8 +291,7 @@ class WorkdayParser(AtsParser):
         for term in (keywords or [""]):
             fetched, total = 0, None
             for page in range(self.MAX_PAGES):
-                if page or postings:
-                    time.sleep(self.PAGE_DELAY)
+                self._wait_turn()
                 payload = request_json(
                     "POST", url,
                     headers={**HEADERS, "Content-Type": "application/json",
@@ -314,6 +316,18 @@ class WorkdayParser(AtsParser):
                     break
 
         return postings
+
+    def _wait_turn(self):
+        """Space requests out across every Workday company, not just within one."""
+        cls = WorkdayParser
+        delay = self.PAGE_DELAY
+        if cls._last_tenant not in (None, self.host):
+            delay = self.TENANT_DELAY
+        wait = cls._last_request + delay - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        cls._last_tenant = self.host
+        cls._last_request = time.monotonic()
 
     def extract(self, payload):
         jobs = []
