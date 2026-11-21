@@ -107,10 +107,15 @@ if __name__ == "__main__":
                         nargs="+",  # Allows passing keywords splited by space
                         help="Keyword list to search",
                         default=["security research",
-                                 "research intern",
-                                 "internship",
                                  "PhD",
-                                 "cybercrime"]
+                                 "cybercrime",
+                                 "threat intelligence",
+                                 "threat hunting",
+                                 "threat research",
+                                 "threat researcher",
+                                 "threat analyst",
+                                 "cyber threat",
+                                 "red team"]
                         )
     parser.add_argument("--exclude", "-e",
                         nargs="+",

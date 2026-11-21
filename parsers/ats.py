@@ -8,6 +8,8 @@ and normalise the response into the usual job dict.
 from .base_parser import BaseParser
 from config.companies import COMPANIES
 from config.settings import HEADERS
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
 import logging
 import requests
 import time
@@ -27,6 +29,15 @@ def request_json(method, url, **kwargs):
     a client, which surfaces as 'Expecting value: line 1 column 1'. Those are retried
     with exponential backoff; other 4xx errors fail immediately.
     """
+    return _request(method, url, lambda r: r.json(), **kwargs)
+
+
+def request_text(method, url, **kwargs):
+    """Like request_json but returns the response body, for HTML boards."""
+    return _request(method, url, lambda r: r.text, **kwargs)
+
+
+def _request(method, url, read, **kwargs):
     last = None
     for attempt in range(RETRIES):
         if attempt:
@@ -37,7 +48,7 @@ def request_json(method, url, **kwargs):
                 last = requests.HTTPError(f"{response.status_code} for {url}")
                 continue
             response.raise_for_status()
-            return response.json()
+            return read(response)
         except (requests.ConnectionError, requests.Timeout, ValueError) as e:
             last = e
     raise last
@@ -364,9 +375,53 @@ class DayforceParser(AtsParser):
         return jobs
 
 
+class SuccessFactorsParser(AtsParser):
+    """SAP SuccessFactors Career Site Builder portals (server-rendered HTML).
+
+    The token is the portal host, e.g. 'jobs.telefonica.com'. The search page lists 15
+    postings per page and is paged with ?startrow=N; a page past the end has no rows.
+    """
+
+    ats = "successfactors"
+    PAGE_SIZE = 15
+    MAX_PAGES = 100
+
+    def api_url(self):
+        return f"https://{self.token}/search/?q="
+
+    def fetch(self, url, keywords=None):
+        pages, seen = [], set()
+        for page in range(self.MAX_PAGES):
+            html = request_text("GET", f"{url}&startrow={page * self.PAGE_SIZE}", headers=HEADERS)
+            rows = BeautifulSoup(html, "html.parser").select("tr.data-row")
+            links = {row.select_one("a.jobTitle-link")["href"] for row in rows
+                     if row.select_one("a.jobTitle-link")}
+            if not links or links <= seen:
+                break
+            seen |= links
+            pages.append(html)
+            if len(rows) < self.PAGE_SIZE:
+                break
+        return pages
+
+    def extract(self, payload):
+        jobs = []
+        for html in payload:
+            for row in BeautifulSoup(html, "html.parser").select("tr.data-row"):
+                anchor = row.select_one("a.jobTitle-link")
+                if not anchor:
+                    continue
+                location = row.select_one("span.jobLocation")
+                link = self.strip_query(urljoin(f"https://{self.token}/", anchor["href"]))
+                jobs.append((anchor.get_text(strip=True),
+                             location.get_text(strip=True) if location else None, link))
+        return jobs
+
+
 PARSERS_BY_ATS = {cls.ats: cls for cls in (
     GreenhouseParser, LeverParser, AshbyParser, SmartRecruitersParser, WorkableParser,
     RecruiteeParser, PersonioParser, ComeetParser, WorkdayParser, DayforceParser,
+    SuccessFactorsParser,
 )}
 
 

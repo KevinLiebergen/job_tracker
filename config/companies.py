@@ -7,11 +7,12 @@ docs/companies_without_ats.md for the ones that were skipped.
 
     name   company shown in the Telegram notification
     ats    greenhouse | lever | ashby | smartrecruiters | workable | recruitee
-           | personio | comeet | workday | dayforce
+           | personio | comeet | workday | dayforce | successfactors
     token  the board identifier used by that ATS
 
 Workday entries also need "wd" (datacenter) and "site"; Comeet needs "company";
 Dayforce takes the client namespace as token and the job board code as "site".
+SuccessFactors takes the careers portal host as token (e.g. "jobs.telefonica.com").
 """
 
 COMPANIES = [
@@ -64,6 +65,7 @@ COMPANIES = [
     {"name": "Sophos", "ats": "lever", "token": "sophos"},
     {"name": "SpecterOps", "ats": "greenhouse", "token": "specterops"},
     {"name": "Sysdig", "ats": "lever", "token": "sysdig"},
+    {"name": "Telefónica", "ats": "successfactors", "token": "jobs.telefonica.com"},
     {"name": "Tenable", "ats": "greenhouse", "token": "tenableinc"},
     {"name": "Trade Republic", "ats": "greenhouse", "token": "traderepublic"},
     {"name": "Trail of Bits", "ats": "workable", "token": "trailofbits"},
