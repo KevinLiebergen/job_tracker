@@ -375,6 +375,39 @@ class DayforceParser(AtsParser):
         return jobs
 
 
+class BambooHRParser(AtsParser):
+    """BambooHR careers pages: token is the subdomain ('intel471' -> intel471.bamboohr.com).
+
+    /careers/list only answers JSON when asked with an Accept header. Generic
+    'Talent Pool' placeholders are dropped since they are not real openings.
+    """
+
+    ats = "bamboohr"
+
+    def api_url(self):
+        return f"https://{self.token}.bamboohr.com/careers/list"
+
+    def fetch(self, url, keywords=None):
+        return request_json("GET", url, headers={**HEADERS, "Accept": "application/json"})
+
+    def extract(self, payload):
+        jobs = []
+        for job in payload.get("result", []):
+            title = job.get("jobOpeningName") or ""
+            if "talent pool" in title.lower():
+                continue
+            loc = job.get("location") or {}
+            ats_loc = job.get("atsLocation") or {}
+            location = self.join_location(
+                loc.get("city") or ats_loc.get("city"),
+                loc.get("state") or ats_loc.get("state"),
+                ats_loc.get("country"),
+                "Remote" if job.get("isRemote") else None,
+            )
+            jobs.append((title, location, f"https://{self.token}.bamboohr.com/careers/{job.get('id')}"))
+        return jobs
+
+
 class SuccessFactorsParser(AtsParser):
     """SAP SuccessFactors Career Site Builder portals (server-rendered HTML).
 
@@ -421,7 +454,7 @@ class SuccessFactorsParser(AtsParser):
 PARSERS_BY_ATS = {cls.ats: cls for cls in (
     GreenhouseParser, LeverParser, AshbyParser, SmartRecruitersParser, WorkableParser,
     RecruiteeParser, PersonioParser, ComeetParser, WorkdayParser, DayforceParser,
-    SuccessFactorsParser,
+    SuccessFactorsParser, BambooHRParser,
 )}
 
 

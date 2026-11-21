@@ -112,11 +112,12 @@ a public JSON API. Those don't need a parser — add one entry to the `COMPANIES
 ```
 
 Supported values for `ats` are `greenhouse`, `lever`, `ashby`, `smartrecruiters`,
-`workable`, `recruitee`, `personio`, `comeet`, `workday`, `dayforce` and
-`successfactors`. `token` is the board
+`workable`, `recruitee`, `personio`, `comeet`, `workday`, `dayforce`,
+`successfactors` and `bamboohr`. `token` is the board
 identifier that appears in the company's careers URL (e.g. `jobs.lever.co/<token>`).
 Workday additionally needs `wd` and `site`; Comeet needs `company`; Dayforce needs `site`;
-SuccessFactors takes the portal host as `token` (e.g. `jobs.telefonica.com`).
+SuccessFactors takes the portal host as `token` (e.g. `jobs.telefonica.com`); BambooHR takes
+the subdomain (e.g. `intel471`).
 
 Check your edit with:
 
