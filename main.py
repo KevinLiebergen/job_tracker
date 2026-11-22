@@ -16,12 +16,9 @@ from parsers.cloudflare import CloudflareParser
 from parsers.microsoft import MicrosoftParser
 from parsers.brave import BraveParser
 from parsers.censys import CensysParser
-from parsers.trend_micro import TrendMicroParser
 from parsers.meta import MetaParser
-from parsers.crowdstrike import CrowdstrikeParser
 from parsers.paypal import PayPalParser
 from parsers.palo_alto import PaloAltoParser
-from parsers.gen import GenParser
 from parsers.netflix import NetflixParser
 from parsers.spotify import SpotifyParser
 from parsers.cisco import CiscoParser
@@ -65,12 +62,9 @@ def main(keywords, exclude=None, verbose=False, list_jobs=None, company=None, lo
         MicrosoftParser(),
         BraveParser(),
         CensysParser(),
-        TrendMicroParser(),
         MetaParser(),
-        CrowdstrikeParser(),
         PayPalParser(),
         PaloAltoParser(),
-        GenParser(),
         NetflixParser(),
         SpotifyParser(),
         CiscoParser(),
