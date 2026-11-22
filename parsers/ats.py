@@ -389,6 +389,56 @@ class DayforceParser(AtsParser):
         return jobs
 
 
+class EightfoldParser(AtsParser):
+    """Eightfold careers sites (PCSX search API), e.g. careers.qualcomm.com.
+
+    The token is the careers host and "domain" the employer domain Eightfold knows it
+    by (defaults to the host without its first label). The API caps pages at 10 and
+    rate-limits quickly (429), so like Workday it searches once per keyword and only
+    reads the first MAX_PAGES pages of each, which come back ordered by relevance.
+    """
+
+    ats = "eightfold"
+    PAGE_SIZE = 10
+    MAX_PAGES = 4
+    PAGE_DELAY = 3  # seconds between requests
+
+    @property
+    def domain(self):
+        return self.extra.get("domain") or self.token.split(".", 1)[-1]
+
+    def api_url(self):
+        return f"https://{self.token}/api/pcsx/search"
+
+    def fetch(self, url, keywords=None):
+        postings, seen = [], set()
+        first = True
+        for term in (keywords or [""]):
+            for page in range(self.MAX_PAGES):
+                if not first:
+                    time.sleep(self.PAGE_DELAY)
+                first = False
+                payload = request_json(
+                    "GET", url, headers={**HEADERS, "Accept": "application/json"},
+                    params={"domain": self.domain, "query": term,
+                            "start": page * self.PAGE_SIZE, "num": self.PAGE_SIZE},
+                )
+                data = payload.get("data") or {}
+                batch = data.get("positions", [])
+                for job in batch:
+                    if job["id"] not in seen:
+                        seen.add(job["id"])
+                        postings.append(job)
+                if len(batch) < self.PAGE_SIZE or (page + 1) * self.PAGE_SIZE >= data.get("count", 0):
+                    break
+        return postings
+
+    def extract(self, payload):
+        return [(job.get("name"), self.join_location(*(job.get("locations") or [])[:3]),
+                 f"https://{self.token}{job.get('positionUrl') or '/careers/job/' + str(job['id'])}")
+                for job in payload]
+
+
 class BambooHRParser(AtsParser):
     """BambooHR careers pages: token is the subdomain ('intel471' -> intel471.bamboohr.com).
 
@@ -468,7 +518,7 @@ class SuccessFactorsParser(AtsParser):
 PARSERS_BY_ATS = {cls.ats: cls for cls in (
     GreenhouseParser, LeverParser, AshbyParser, SmartRecruitersParser, WorkableParser,
     RecruiteeParser, PersonioParser, ComeetParser, WorkdayParser, DayforceParser,
-    SuccessFactorsParser, BambooHRParser,
+    SuccessFactorsParser, BambooHRParser, EightfoldParser,
 )}
 
 

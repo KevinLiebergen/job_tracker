@@ -7,13 +7,14 @@ docs/companies_without_ats.md for the ones that were skipped.
 
     name   company shown in the Telegram notification
     ats    greenhouse | lever | ashby | smartrecruiters | workable | recruitee
-           | personio | comeet | workday | dayforce | successfactors | bamboohr
+           | personio | comeet | workday | dayforce | successfactors | bamboohr | eightfold
     token  the board identifier used by that ATS
 
 Workday entries also need "wd" (datacenter) and "site"; Comeet needs "company";
 Dayforce takes the client namespace as token and the job board code as "site".
 SuccessFactors takes the careers portal host as token (e.g. "jobs.telefonica.com").
 BambooHR takes the subdomain as token (e.g. "intel471" for intel471.bamboohr.com).
+Eightfold takes the careers host as token (e.g. "careers.qualcomm.com"); "domain" is optional.
 """
 
 COMPANIES = [
@@ -71,8 +72,10 @@ COMPANIES = [
     {"name": "McAfee", "ats": "greenhouse", "token": "mcafee"},
     {"name": "Menlo Security", "ats": "ashby", "token": "menlosecurity"},
     {"name": "Mozilla", "ats": "greenhouse", "token": "mozilla"},
+    {"name": "Mysten Labs", "ats": "ashby", "token": "mystenlabs"},
     {"name": "Netcraft", "ats": "greenhouse", "token": "netcraft"},
     {"name": "Netskope", "ats": "greenhouse", "token": "netskope"},
+    {"name": "Northwave", "ats": "recruitee", "token": "northwave"},
     {"name": "OpenZeppelin", "ats": "greenhouse", "token": "openzeppelin"},
     {"name": "Panda Security (WatchGuard)", "ats": "lever", "token": "watchguard"},
     {"name": "Phylum (Veracode)", "ats": "greenhouse", "token": "veracode"},
@@ -81,6 +84,7 @@ COMPANIES = [
     {"name": "Praetorian", "ats": "greenhouse", "token": "praetorian"},
     {"name": "Proofpoint", "ats": "workday",
      "token": "proofpoint", "site": "proofpointcareers", "wd": "wd5"},
+    {"name": "Qualcomm", "ats": "eightfold", "token": "careers.qualcomm.com"},
     {"name": "Recorded Future", "ats": "greenhouse", "token": "recordedfuture"},
     {"name": "ReversingLabs", "ats": "smartrecruiters", "token": "reversinglabs"},
     {"name": "S-RM", "ats": "greenhouse", "token": "srm"},
@@ -89,6 +93,7 @@ COMPANIES = [
     {"name": "Socket", "ats": "ashby", "token": "socket"},
     {"name": "Sophos", "ats": "lever", "token": "sophos"},
     {"name": "SpecterOps", "ats": "greenhouse", "token": "specterops"},
+    {"name": "Sui Foundation", "ats": "ashby", "token": "Sui Foundation"},
     {"name": "Synack", "ats": "greenhouse", "token": "synack"},
     {"name": "Sysdig", "ats": "lever", "token": "sysdig"},
     {"name": "Tanium", "ats": "greenhouse", "token": "tanium"},
