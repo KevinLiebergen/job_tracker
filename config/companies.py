@@ -19,7 +19,6 @@ Eightfold takes the careers host as token (e.g. "careers.qualcomm.com"); "domain
 
 COMPANIES = [
 
-    {"name": "Abnormal Security", "ats": "greenhouse", "token": "abnormalsecurity"},
     {"name": "Anomali", "ats": "lever", "token": "anomali"},
     {"name": "Anvilogic", "ats": "workable", "token": "anvilogic-inc"},
     {"name": "Apiiro", "ats": "greenhouse", "token": "apiiro"},
