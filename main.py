@@ -21,6 +21,7 @@ from parsers.paypal import PayPalParser
 from parsers.palo_alto import PaloAltoParser
 from parsers.netflix import NetflixParser
 from parsers.spotify import SpotifyParser
+from parsers.bending_spoons import BendingSpoonsParser
 from parsers.cisco import CiscoParser
 from parsers.anthropic import AnthropicParser
 from parsers.datadog import DatadogParser
@@ -70,6 +71,7 @@ def main(keywords, exclude=None, verbose=False, list_jobs=None, company=None, lo
         CiscoParser(),
         AnthropicParser(),
         DatadogParser(),
+        BendingSpoonsParser(),
     ]
 
     # Companies on a standard ATS come from config/companies.py
