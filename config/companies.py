@@ -73,6 +73,7 @@ COMPANIES = [
     {"name": "Magnet Forensics", "ats": "lever", "token": "magnetforensics"},
     {"name": "McAfee", "ats": "greenhouse", "token": "mcafee"},
     {"name": "Menlo Security", "ats": "ashby", "token": "menlosecurity"},
+    {"name": "Mistral AI", "ats": "ashby", "token": "mistral.ai"},
     {"name": "Mozilla", "ats": "greenhouse", "token": "mozilla"},
     {"name": "Mysten Labs", "ats": "ashby", "token": "mystenlabs"},
     {"name": "Netcraft", "ats": "greenhouse", "token": "netcraft"},
