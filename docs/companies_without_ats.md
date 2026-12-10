@@ -86,7 +86,6 @@ fully custom careers site. Each would need its own parser in parsers/.
 | Sentinel One | https://www.sentinelone.com/careers/ | — |
 | Silent Push | https://www.silentpush.com/company/careers/ | — |
 | SOC Prime | https://socprime.com/careers/ | — |
-| SOCRadar | https://socradar.io/careers | — |
 | Stairwell | https://stairwell.com/about/careers/ | — |
 | Sucuri Blog | https://sucuri.net/careers | — |
 | Sygnia | https://www.sygnia.co/careers/open-positions/ | — |

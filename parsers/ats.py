@@ -205,6 +205,23 @@ class RecruiteeParser(AtsParser):
         return jobs
 
 
+class BreezyParser(AtsParser):
+    ats = "breezy"
+
+    def api_url(self):
+        return f"https://{self.token}.breezy.hr/json"
+
+    def extract(self, payload):
+        jobs = []
+        for job in payload:
+            names = [loc.get("name") for loc in job.get("locations") or []]
+            jobs.append((job.get("name"),
+                         self.join_location(*names) if names
+                         else (job.get("location") or {}).get("name"),
+                         self.strip_query(job.get("url"))))
+        return jobs
+
+
 class PersonioParser(AtsParser):
     """Personio only exposes an XML feed, no JSON API."""
 
@@ -518,7 +535,7 @@ class SuccessFactorsParser(AtsParser):
 PARSERS_BY_ATS = {cls.ats: cls for cls in (
     GreenhouseParser, LeverParser, AshbyParser, SmartRecruitersParser, WorkableParser,
     RecruiteeParser, PersonioParser, ComeetParser, WorkdayParser, DayforceParser,
-    SuccessFactorsParser, BambooHRParser, EightfoldParser,
+    SuccessFactorsParser, BambooHRParser, EightfoldParser, BreezyParser,
 )}
 
 

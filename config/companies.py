@@ -7,13 +7,14 @@ docs/companies_without_ats.md for the ones that were skipped.
 
     name   company shown in the Telegram notification
     ats    greenhouse | lever | ashby | smartrecruiters | workable | recruitee
-           | personio | comeet | workday | dayforce | successfactors | bamboohr | eightfold
+           | personio | comeet | workday | dayforce | successfactors | bamboohr | eightfold | breezy
     token  the board identifier used by that ATS
 
 Workday entries also need "wd" (datacenter) and "site"; Comeet needs "company";
 Dayforce takes the client namespace as token and the job board code as "site".
 SuccessFactors takes the careers portal host as token (e.g. "jobs.telefonica.com").
 BambooHR takes the subdomain as token (e.g. "intel471" for intel471.bamboohr.com).
+Breezy takes the subdomain as token (e.g. "socradar" for socradar.breezy.hr).
 Eightfold takes the careers host as token (e.g. "careers.qualcomm.com"); "domain" is optional.
 """
 
@@ -91,6 +92,7 @@ COMPANIES = [
     {"name": "Recorded Future", "ats": "greenhouse", "token": "recordedfuture"},
     {"name": "ReversingLabs", "ats": "smartrecruiters", "token": "reversinglabs"},
     {"name": "S-RM", "ats": "greenhouse", "token": "srm"},
+    {"name": "SOCRadar", "ats": "breezy", "token": "socradar"},
     {"name": "SafeBreach", "ats": "greenhouse", "token": "safebreach"},
     {"name": "Searchlight Cyber", "ats": "bamboohr", "token": "searchlight"},
     {"name": "Socket", "ats": "ashby", "token": "socket"},
