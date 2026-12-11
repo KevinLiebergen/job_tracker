@@ -222,6 +222,32 @@ class BreezyParser(AtsParser):
         return jobs
 
 
+class TeamtailorParser(AtsParser):
+    ats = "teamtailor"
+    TT = "{https://teamtailor.com/locations}"
+
+    def api_url(self):
+        return f"https://{self.token}.teamtailor.com/jobs.rss"
+
+    def fetch(self, url, keywords=None):
+        return request_text("GET", url, headers=HEADERS)
+
+    def extract(self, payload):
+        jobs = []
+        for item in ET.fromstring(payload).iter("item"):
+            places = []
+            for loc in item.iter(f"{self.TT}location"):
+                city = (loc.findtext(f"{self.TT}city") or "").strip()
+                country = (loc.findtext(f"{self.TT}country") or "").strip()
+                place = self.join_location(city, country)
+                if place != "N/A" and place not in places:
+                    places.append(place)
+            jobs.append((item.findtext("title"),
+                         "; ".join(places) or None,
+                         self.strip_query(item.findtext("link"))))
+        return jobs
+
+
 class PersonioParser(AtsParser):
     """Personio only exposes an XML feed, no JSON API."""
 
@@ -536,6 +562,7 @@ PARSERS_BY_ATS = {cls.ats: cls for cls in (
     GreenhouseParser, LeverParser, AshbyParser, SmartRecruitersParser, WorkableParser,
     RecruiteeParser, PersonioParser, ComeetParser, WorkdayParser, DayforceParser,
     SuccessFactorsParser, BambooHRParser, EightfoldParser, BreezyParser,
+    TeamtailorParser,
 )}
 
 
