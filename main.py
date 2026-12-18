@@ -24,6 +24,8 @@ from parsers.spotify import SpotifyParser
 from parsers.bending_spoons import BendingSpoonsParser
 from parsers.have_i_been_squatted import HaveIBeenSquattedParser
 from parsers.infoguard import InfoGuardParser
+from parsers.kudelski import KudelskiParser
+from parsers.ubs import UbsParser
 from parsers.cisco import CiscoParser
 from parsers.anthropic import AnthropicParser
 from parsers.datadog import DatadogParser
@@ -76,6 +78,8 @@ def main(keywords, exclude=None, verbose=False, list_jobs=None, company=None, lo
         BendingSpoonsParser(),
         HaveIBeenSquattedParser(),
         InfoGuardParser(),
+        KudelskiParser(),
+        UbsParser(),
     ]
 
     # Companies on a standard ATS come from config/companies.py
