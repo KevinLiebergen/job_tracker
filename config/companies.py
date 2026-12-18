@@ -90,6 +90,7 @@ COMPANIES = [
     {"name": "Praetorian", "ats": "greenhouse", "token": "praetorian"},
     {"name": "Proofpoint", "ats": "workday",
      "token": "proofpoint", "site": "proofpointcareers", "wd": "wd5"},
+    {"name": "Proton", "ats": "greenhouse", "token": "proton"},
     {"name": "Qualcomm", "ats": "eightfold", "token": "careers.qualcomm.com"},
     {"name": "Recorded Future", "ats": "greenhouse", "token": "recordedfuture"},
     {"name": "ReversingLabs", "ats": "smartrecruiters", "token": "reversinglabs"},
